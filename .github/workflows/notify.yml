@@ -1,0 +1,25 @@
+name: Custom Notification Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      message:
+        description: 'The message to send'
+        required: true
+        default: 'Hello from the AI Agent!'
+
+jobs:
+  create_issue:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write # Grants the action permission to create an issue
+    steps:
+      - name: Open a GitHub Issue
+        run: |
+          gh issue create \
+            --title "🚨 AI Automation Alert" \
+            --body "The AI triggered this workflow! \n\n**Message:** ${{ github.event.inputs.message }}" \
+            --repo ${{ github.repository }}
+        env:
+          # This token is automatically provided by GitHub! No setup needed.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
